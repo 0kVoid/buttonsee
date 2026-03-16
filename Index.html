@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Scream Button FINAL</title>
+    <style>
+        /* Основной фон со статичной или анимированной гифкой */
+        body {
+            background: #000 url('bg.gif') no-repeat center center fixed; 
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Круглая кнопка, видимая сразу */
+        .circle-button {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid #ff4757;
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.6);
+            z-index: 1000;
+            background: #222 url('sss.jpg') no-repeat center center;
+            background-size: cover;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .circle-button:active {
+            transform: scale(0.85);
+        }
+
+        /* Анимация ультра-тряски */
+        @keyframes shake {
+            0% { transform: translate(4px, 4px) rotate(0deg); }
+            20% { transform: translate(-4px, -5px) rotate(-2deg); }
+            40% { transform: translate(-6px, 0px) rotate(2deg); }
+            60% { transform: translate(6px, 5px) rotate(0deg); }
+            80% { transform: translate(-4px, 4px) rotate(-2deg); }
+            100% { transform: translate(4px, -4px) rotate(2deg); }
+        }
+
+        /* Класс пиздеца */
+        .chaos {
+            animation: shake 0.08s infinite !important; /* Еще быстрее! */
+            filter: invert(1) hue-rotate(90deg) contrast(170%) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screamButton" class="circle-button"></div>
+
+    <audio id="screamSound" src="scream.mp3" loop preload="auto"></audio>
+
+    <script>
+        const btn = document.getElementById('screamButton');
+        const audio = document.getElementById('screamSound');
+
+        btn.addEventListener('click', function() {
+            // 1. Запуск звука
+            audio.play().catch(e => {
+                alert("Файл scream.mp3 не найден в папке!");
+            });
+            
+            // 2. Визуальный хаос
+            document.documentElement.classList.add('chaos');
+            
+            // 3. Скрываем кнопку
+            btn.style.display = 'none';
+
+            // 4. ИЗМЕНЕНИЕ ИНТОНАЦИИ (Плывущий звук)
+            setInterval(() => {
+                // Скорость звука прыгает от 0.6 (бас) до 1.8 (писк)
+                const randomPitch = Math.random() * (1.8 - 0.6) + 0.6;
+                audio.playbackRate = randomPitch;
+            }, 120); // Меняем каждые 120мс для хаотичности
+
+            // 5. Вибрация (для Android)
+            if (navigator.vibrate) {
+                navigator.vibrate([400, 100, 400, 100, 600]);
+            }
+        });
+    </script>
+</body>
+</html>
